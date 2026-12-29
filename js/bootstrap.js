@@ -30,7 +30,7 @@
     try {
         const files = await loadJSON('works/index.json');
         if (!Array.isArray(files) || !files.every(function (name) {
-            return typeof name === 'string' && /^[a-zA-Z0-9_-]+\\.json$/.test(name);
+            return typeof name === 'string' && /^[a-zA-Z0-9_-]+\.json$/.test(name);
         })) {
             throw new Error('works/index.json の形式が正しくありません。');
         }
