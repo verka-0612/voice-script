@@ -13,7 +13,7 @@
                 <a class="btn" href="index.html">← ホーム</a><a class="btn" id="back" hidden>閲覧へ</a>
             </nav>
             <h1 id="heading">新規台本作成</h1>
-            <p class="muted">保存先はこのブラウザです。公開・共有にはホームから works.js を書き出し、GitHub に反映してください。</p>
+            <p class="muted">保存先はこのブラウザです。公開・共有にはホームから対象台本のJSONを書き出し、GitHub に反映してください。</p>
             <div class="sticky">
                 <div class="actions">
                     <button class="primary" id="save">保存する</button>
@@ -43,10 +43,6 @@
             </div>
             <button id="saveBottom" class="primary">保存する</button>
         </main>
-        <script src="js/works.js">
-        </script>
-        <script src="js/store.js">
-        </script>
-        <script src="js/editor.js"></script>
+        <script src="js/bootstrap.js" data-page="editor"></script>
     </body>
 </html>
