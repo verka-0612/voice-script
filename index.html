@@ -1,9 +1,12 @@
 <!doctype html>
 <html lang="ja">
+    <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex, nofollow, noarchive">
     <title>声劇台本ライブラリ</title>
-    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="css/site.css">
+    </head>
     <body>
         <main>
             <h1>声劇台本ライブラリ</h1>
@@ -16,30 +19,10 @@
             <div id="list">
             </div>
         </main>
-        <script src="works.js">
+        <script src="js/works.js">
         </script>
-        <script src="store.js">
+        <script src="js/store.js">
         </script>
-        <script>
-            const list = document.getElementById('list');
-            for (const w of Object.values(Store.all())) {
-                const card = document.createElement('article');
-                const a = document.createElement('a');
-                a.href = 'reader.html?id=' + encodeURIComponent(w.id);
-                a.textContent = w.title;
-                const h = document.createElement('h2');
-                h.append(a);
-                card.append(h);
-                const p = document.createElement('p');
-                p.textContent = w.subtitle || '';
-                card.append(p);
-                const edit = document.createElement('a');
-                edit.href = 'editor.html?id=' + encodeURIComponent(w.id);
-                edit.textContent = '編集する';
-                card.append(edit);
-                list.append(card);
-            }
-            document.getElementById('export').onclick = Store.exportAll;
-        </script>
+        <script src="js/index.js"></script>
     </body>
 </html>

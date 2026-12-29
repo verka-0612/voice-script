@@ -1,9 +1,12 @@
 <!doctype html>
 <html lang="ja">
+    <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex, nofollow, noarchive">
     <title>台本編集</title>
-    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="css/site.css">
+    </head>
     <body>
         <main>
             <nav>
@@ -40,163 +43,10 @@
             </div>
             <button id="saveBottom" class="primary">保存する</button>
         </main>
-        <script src="works.js">
+        <script src="js/works.js">
         </script>
-        <script src="store.js">
+        <script src="js/store.js">
         </script>
-        <script>
-            const $ = id => document.getElementById(id), id = new URLSearchParams(location.search).get('id');
-            const existing = id ? Store.get(id) : null;
-            if (id && !existing) {
-                document.body.textContent = '作品が見つかりません。';
-                throw Error('作品なし');
-            }
-            let work = existing ? JSON.parse(JSON.stringify(existing)) : { id: Store.uid(), title: '', subtitle: '', intro: '', roles: [], events: [] };
-            if (existing) {
-                $('heading').textContent = '台本を編集';
-                $('back').hidden = false;
-                $('back').href = 'reader.html?id=' + encodeURIComponent(id);
-            }
-            $('title').value = work.title;
-            $('sub').value = work.subtitle || '';
-            $('intro').value = work.intro || '';
-            $('roles').value = (work.roles || []).join('\n');
-            let dirty = false;
-            function changed() {
-                dirty = true;
-                $('status').textContent = '未保存の変更があります。';
-            }
-            document.querySelectorAll('input,textarea').forEach(e => e.addEventListener('input', changed));
-            function el(tag, txt) {
-                const n = document.createElement(tag);
-                if (txt !== undefined)
-                    n.textContent = txt;
-                return n;
-            }
-            function button(txt, fn) {
-                const b = el('button', txt);
-                b.type = 'button';
-                b.onclick = fn;
-                return b;
-            }
-            function add(type) {
-                const raw = $('insertAfter').value.trim();
-                const n = raw === '' ? work.events.length : Number(raw);
-                if (!Number.isInteger(n) || n < 0 || n > work.events.length) {
-                    $('insertStatus').textContent = '0 から ' + work.events.length + ' までの整数を入力してください。';
-                    return;
-                }
-                work.events.splice(n, 0, { type, id: Store.uid(), text: '', ...(type === 'speech' ? { role: '', note: '' } : {}) });
-                $('insertAfter').value = String(n + 1);
-                $('insertStatus').textContent = '';
-                changed();
-                render();
-                $('entries').children[n]?.scrollIntoView({ block: 'nearest' });
-            }
-            const types = [['section', '場面'], ['speech', 'セリフ'], ['cue', 'ト書き']];
-            for (const [type, label] of types)
-                $('addTop').append(button('＋ ' + label, () => add(type)));
-            function field(parent, label, value, fn, multi = false) {
-                const l = el('label', label), v = el(multi ? 'textarea' : 'input');
-                v.value = value || '';
-                v.oninput = () => {
-                    fn(v.value);
-                    changed();
-                };
-                l.append(v);
-                parent.append(l);
-            }
-            function render() {
-                const root = $('entries');
-                root.replaceChildren();
-                work.events.forEach((e, i) => {
-                    const a = el('article');
-                    a.className = 'entry';
-                    a.append(el('h3', (i + 1) + '. ' + (types.find(t => t[0] === e.type)?.[1] || e.type)));
-                    if (e.type === 'speech') {
-                        field(a, '役名', e.role, v => e.role = v);
-                        field(a, '補足（例：ナレーション）', e.note, v => e.note = v);
-                    }
-                    field(a, e.type === 'section' ? '場面名' : '本文', e.text, v => e.text = v, e.type !== 'section');
-                    const actions = el('div');
-                    actions.className = 'actions';
-                    const up = button('↑ 上へ', () => {
-                        if (i > 0) {
-                            [work.events[i - 1], work.events[i]] = [work.events[i], work.events[i - 1]];
-                            changed();
-                            render();
-                        }
-                    });
-                    up.disabled = i === 0;
-                    const down = button('↓ 下へ', () => {
-                        if (i < work.events.length - 1) {
-                            [work.events[i + 1], work.events[i]] = [work.events[i], work.events[i + 1]];
-                            changed();
-                            render();
-                        }
-                    });
-                    down.disabled = i === work.events.length - 1;
-                    actions.append(up, down, button('削除', () => {
-                        if (confirm('この項目を削除しますか？')) {
-                            work.events.splice(i, 1);
-                            changed();
-                            render();
-                        }
-                    }));
-                    a.append(actions);
-                    root.append(a);
-                });
-            }
-            function save() {
-                if (!$('title').value.trim()) {
-                    $('status').textContent = 'タイトルを入力してください。';
-                    $('title').focus();
-                    return false;
-                }
-                if (work.events.some(e => !e.text.trim() || (e.type === 'speech' && !e.role.trim()))) {
-                    $('status').textContent = '空の本文・場面名・役名を入力するか削除してください。';
-                    return false;
-                }
-                work.title = $('title').value.trim();
-                work.subtitle = $('sub').value.trim();
-                work.intro = $('intro').value;
-                const roles = $('roles').value.split('\n').map(s => s.trim()).filter(Boolean);
-                for (const e of work.events)
-                    if (e.type === 'speech') {
-                        e.role = e.role.trim();
-                        const r = e.role + (e.note === 'ナレーション' ? '（ナレーション）' : '');
-                        roles.push(r);
-                    }
-                work.roles = [...new Set(roles)];
-                $('roles').value = work.roles.join('\n');
-                try {
-                    Store.save(work);
-                    dirty = false;
-                    history.replaceState(null, '', 'editor.html?id=' + encodeURIComponent(work.id));
-                    $('back').hidden = false;
-                    $('back').href = 'reader.html?id=' + encodeURIComponent(work.id);
-                    $('heading').textContent = '台本を編集';
-                    $('status').textContent = 'このブラウザに保存しました。';
-                    return true;
-                }
-                catch (e) {
-                    $('status').textContent = '保存に失敗しました。ブラウザの保存設定を確認してください。';
-                    return false;
-                }
-            }
-            $('save').onclick = save;
-            $('saveBottom').onclick = save;
-            $('preview').onclick = () => {
-                if (save())
-                    location.href = 'reader.html?id=' + encodeURIComponent(work.id);
-            };
-            window.addEventListener('beforeunload', e => {
-                if (dirty) {
-                    e.preventDefault();
-                    e.returnValue = '';
-                }
-            });
-            render();
-        </script>
+        <script src="js/editor.js"></script>
     </body>
 </html>
