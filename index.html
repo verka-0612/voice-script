@@ -1,3 +1,45 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>声劇台本ライブラリ</title><link rel="stylesheet" href="site.css"><body><main><h1>声劇台本ライブラリ</h1><p>作品を選んで読み合わせを始めましょう。</p><nav><a class="btn" href="editor.html">＋ 新規台本作成</a><button id="export">公開用 works.js を書き出す</button></nav><p class="muted">編集内容はこのブラウザに保存されます。共有するには公開用ファイルを GitHub に反映してください。</p><div id="list"></div></main><script src="works.js"></script><script src="store.js"></script><script>
-const list=document.getElementById('list');for(const w of Object.values(Store.all())){const card=document.createElement('article');const a=document.createElement('a');a.href='reader.html?id='+encodeURIComponent(w.id);a.textContent=w.title;const h=document.createElement('h2');h.append(a);card.append(h);const p=document.createElement('p');p.textContent=w.subtitle||'';card.append(p);const edit=document.createElement('a');edit.href='editor.html?id='+encodeURIComponent(w.id);edit.textContent='編集する';card.append(edit);list.append(card)}document.getElementById('export').onclick=Store.exportAll;
-</script></body></html>
+<!doctype html>
+<html lang="ja">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>声劇台本ライブラリ</title>
+    <link rel="stylesheet" href="site.css">
+    <body>
+        <main>
+            <h1>声劇台本ライブラリ</h1>
+            <p>作品を選んで読み合わせを始めましょう。</p>
+            <nav>
+                <a class="btn" href="editor.html">＋ 新規台本作成</a>
+                <button id="export">公開用 works.js を書き出す</button>
+            </nav>
+            <p class="muted">編集内容はこのブラウザに保存されます。共有するには公開用ファイルを GitHub に反映してください。</p>
+            <div id="list">
+            </div>
+        </main>
+        <script src="works.js">
+        </script>
+        <script src="store.js">
+        </script>
+        <script>
+            const list = document.getElementById('list');
+            for (const w of Object.values(Store.all())) {
+                const card = document.createElement('article');
+                const a = document.createElement('a');
+                a.href = 'reader.html?id=' + encodeURIComponent(w.id);
+                a.textContent = w.title;
+                const h = document.createElement('h2');
+                h.append(a);
+                card.append(h);
+                const p = document.createElement('p');
+                p.textContent = w.subtitle || '';
+                card.append(p);
+                const edit = document.createElement('a');
+                edit.href = 'editor.html?id=' + encodeURIComponent(w.id);
+                edit.textContent = '編集する';
+                card.append(edit);
+                list.append(card);
+            }
+            document.getElementById('export').onclick = Store.exportAll;
+        </script>
+    </body>
+</html>
