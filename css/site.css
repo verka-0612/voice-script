@@ -142,3 +142,23 @@ textarea {
 [hidden] {
     display: none !important;
 }
+
+/* 台本一覧のボタン配置 */
+.work-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+
+/* 削除ボタン */
+.work-actions .danger {
+    color: #b91c1c;
+    border: 1px solid #b91c1c;
+    background: white;
+}
+
+/* 削除ボタンにカーソルを合わせた時 */
+.work-actions .danger:hover {
+    background: #fff0f0;
+}
