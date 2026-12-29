@@ -113,23 +113,26 @@ window.Store = (() => {
         );
     }
 
-    // works.js の書き出し
-    function exportAll() {
+    // 台本を1作品ずつJSONで書き出す
+    function exportWork(id) {
+        const work = all()[id];
+
+        if (!work) {
+            alert('作品が見つかりません。');
+            return;
+        }
+
         const blob = new Blob([
-            'window.PUBLISHED_WORKS = '
-            + JSON.stringify(
-                Object.values(all()), null, 2
-            )
-            + ';\n'
+            JSON.stringify(work, null, 4) + '\\n'
         ], {
-            type: 'text/javascript'
+            type: 'application/json'
         });
 
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
 
         a.href = url;
-        a.download = 'works.js';
+        a.download = work.id + '.json';
         a.click();
 
         setTimeout(function () {
@@ -143,7 +146,7 @@ window.Store = (() => {
         save,
         remove,
         uid,
-        exportAll,
+        exportWork,
         published
     };
 })();

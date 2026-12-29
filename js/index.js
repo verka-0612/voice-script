@@ -51,6 +51,15 @@ for (const w of Object.values(Store.all())) {
         alert('台本を削除しました。');
     };
 
+    // 公開用JSONの書き出し
+    const exportButton = document.createElement('button');
+    exportButton.type = 'button';
+    exportButton.textContent = 'JSON書き出し';
+    exportButton.onclick = function () {
+        Store.exportWork(w.id);
+    };
+    actions.append(exportButton);
+
     actions.append(remove);
     card.append(actions);
     list.append(card);
