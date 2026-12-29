@@ -1,0 +1,28 @@
+{
+    "id": "my89ehtz-7jk24clv",
+    "title": "テスト２",
+    "subtitle": "",
+    "intro": "",
+    "roles": [
+        "テスト"
+    ],
+    "events": [
+        {
+            "type": "speech",
+            "id": "my89etyt-01cttedf",
+            "text": "テスト",
+            "role": "テスト",
+            "note": ""
+        },
+        {
+            "type": "cue",
+            "id": "my89f0r9-wgi72doy",
+            "text": "テスト"
+        },
+        {
+            "type": "section",
+            "id": "my89f4ov-wyue65u1",
+            "text": "テスト"
+        }
+    ]
+}
