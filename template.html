@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="robots" content="noindex, nofollow, noarchive">
+        <title>台本テンプレート</title>
+        <link rel="stylesheet" href="css/site.css">
+    </head>
+    <body>
+        <main>
+            <nav><a class="btn" href="index.html">← ホーム</a></nav>
+            <h1>台本テンプレート</h1>
+            <p>書式を確認し、TXTを保存して台本を作成できます。</p>
+            <section class="panel">
+                <div class="actions">
+                    <button class="primary" id="download" disabled>TXTをダウンロード</button>
+                    <a class="btn" href="editor.html">新規作成・取り込みへ</a>
+                </div>
+                <p id="templateStatus" role="status"></p>
+                <pre id="templateText" class="template-text"></pre>
+            </section>
+            <p class="muted">書式の見出しと区切りは残してください。ふりがなは役名の補足として保存されますが、読み上げ機能はありません。</p>
+        </main>
+        <script src="js/template.js"></script>
+    </body>
+</html>

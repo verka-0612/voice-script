@@ -22,6 +22,15 @@
                 <div id="status" role="status">
                 </div>
             </div>
+            <section class="panel" id="importPanel">
+                <h2>台本の一括取り込み</h2>
+                <p>テンプレート形式のUTF-8のTXTファイルを選択してください。</p>
+                <p><a href="template.html" target="_blank" rel="noopener">テンプレートを閲覧・ダウンロード</a></p>
+                <label for="importFile">取り込むTXTファイル</label>
+                <input id="importFile" type="file" accept=".txt,text/plain">
+                <button id="importButton" type="button" disabled>取り込む</button>
+                <p id="importStatus" role="status" aria-live="polite"></p>
+            </section>
             <section class="panel">
                 <h2>作品情報</h2>
                 <label for="title">タイトル（必須）</label><input id="title">
@@ -43,6 +52,7 @@
             </div>
             <button id="saveBottom" class="primary">保存する</button>
         </main>
+        <script src="js/script-import.js"></script>
         <script src="js/bootstrap.js" data-page="editor"></script>
     </body>
 </html>
