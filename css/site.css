@@ -162,3 +162,13 @@ textarea {
 .work-actions .danger:hover {
     background: #fff0f0;
 }
+/* テンプレートは改行を保持し、狭い画面では折り返す。 */
+.template-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: inherit;
+}
+
+#importStatus {
+    white-space: pre-wrap;
+}
