@@ -65,4 +65,3 @@ for (const w of Object.values(Store.all())) {
     list.append(card);
 }
 
-document.getElementById('export').onclick = Store.exportAll;

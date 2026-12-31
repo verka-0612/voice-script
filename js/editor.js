@@ -100,6 +100,50 @@ function render() {
         root.append(a);
     });
 }
+// 一括取り込みは新規作成時だけ有効。既存作品を誤って上書きしない。
+const importFile = $('importFile');
+const importButton = $('importButton');
+const importStatus = $('importStatus');
+if (existing) {
+    $('importPanel').hidden = true;
+}
+else {
+    importFile.onchange = function () {
+        importButton.disabled = !importFile.files.length;
+        importStatus.textContent = '';
+    };
+    importButton.onclick = async function () {
+        const file = importFile.files[0];
+        if (!file) return;
+        if (!/\.txt$/i.test(file.name)) {
+            importStatus.textContent = 'TXTファイルを選択してください。';
+            return;
+        }
+        if (dirty && !confirm('現在の入力内容を取り込み内容で置き換えますか？')) return;
+        importButton.disabled = true;
+        try {
+            const imported = ScriptImport.parse(await file.text());
+            // 解析が成功してから画面を更新する。保存は利用者が明示的に行う。
+            imported.events.forEach(function (entry) { entry.id = Store.uid(); });
+            work = { id: work.id, ...imported };
+            $('title').value = work.title;
+            $('sub').value = work.subtitle;
+            $('intro').value = work.intro;
+            $('roles').value = work.roles.join('\n');
+            $('insertAfter').value = '';
+            $('insertStatus').textContent = '';
+            render();
+            changed();
+            importStatus.textContent = '取り込みました。内容を確認・修正してから保存してください。';
+        }
+        catch (error) {
+            importStatus.textContent = '取り込みできませんでした。' + error.message;
+        }
+        finally {
+            importButton.disabled = false;
+        }
+    };
+}
 function save() {
     if (!$('title').value.trim()) {
         $('status').textContent = 'タイトルを入力してください。';
