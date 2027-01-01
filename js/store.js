@@ -122,9 +122,21 @@ window.Store = (() => {
             return;
         }
 
-        const blob = new Blob([
-            JSON.stringify(work, null, 4) + '\\n'
-        ], {
+        let json;
+
+        try {
+            // JSONを生成し、ダウンロード前に構文を検証する
+            json = JSON.stringify(work, null, 4);
+            JSON.parse(json);
+        }
+        catch (error) {
+            alert('JSONの書き出しに失敗しました。台本の内容を確認してください。');
+            console.error('JSON書き出しエラー:', error);
+            return;
+        }
+
+        // 末尾には文字列の「\\n」ではなく実際の改行を付ける
+        const blob = new Blob([json + '\n'], {
             type: 'application/json'
         });
 
